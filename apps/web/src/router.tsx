@@ -17,6 +17,7 @@ import Habits from './pages/habits.js';
 import Habit from './pages/habit.tsx';
 import Profile from './pages/profile.tsx';
 import Settings from './pages/settings.tsx';
+import LifeCalendar from './pages/life-calendar.tsx';
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ export default function Router() {
                 <Route path="habits/:habitId" element={<Habit />} />
                 <Route path="profile/" element={<Profile />} />
                 <Route path="settings/" element={<Settings />} />
+                <Route path="life-calendar/" element={<LifeCalendar />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
             </Route>

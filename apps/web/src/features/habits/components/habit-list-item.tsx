@@ -5,6 +5,7 @@ import { colors } from '@/styles/main';
 import { Habit } from '@repo/open-api';
 
 import HabitItemDropdown from './habit-item-dropdown';
+import { Card } from '@/components/ui/card';
 
 const bulletStyles = cva('aspect-square w-4 rounded-full', {
   variants: {
@@ -23,7 +24,7 @@ export default function HabitListItem({ data }: HabitListItemProps) {
   const color = data.color;
 
   return (
-    <div className="flex justify-between bg-card p-2 px-4 border border-border rounded-lg">
+    <Card className="flex justify-between py-2 px-4 flex-row">
       <div className="flex gap-4 items-center">
         <div className="flex justify-center items-center w-3">
           <div className={bulletStyles({ color })}></div>
@@ -35,6 +36,6 @@ export default function HabitListItem({ data }: HabitListItemProps) {
       <div>
         <HabitItemDropdown habitId={data.id} habit={data} />
       </div>
-    </div>
+    </Card>
   );
 }

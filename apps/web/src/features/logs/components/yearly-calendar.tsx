@@ -7,6 +7,7 @@ import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 
 import CalendarDay from '@/features/logs/components/calendar-day';
 import { fillMissingLogs } from '@/utils/fill-missing-logs';
+import { Card } from '@/components/ui/card';
 
 interface YearlyCalendarProps {
   habit: Habit;
@@ -34,7 +35,7 @@ export default function YearlyCalendar({
   let firstDayIndex = firstDay.getDay();
 
   return (
-    <div className="bg-card px-4 py-4 border border-border rounded-lg">
+    <Card className="p-4 gap-0">
       <div className="flex justify-between">
         <h2 className="text-xl font-semibold mb-4">{year}</h2>
         <div className="flex gap-2">
@@ -82,6 +83,6 @@ export default function YearlyCalendar({
           );
         })}
       </div>
-    </div>
+    </Card>
   );
 }

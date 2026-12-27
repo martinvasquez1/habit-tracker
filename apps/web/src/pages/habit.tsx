@@ -98,7 +98,6 @@ export default function Habit() {
             title={t('habit.streak_pyramid.requirement_card_title')}
             description={t('habit.streak_pyramid.requirement_card_description')}
             badge={t('habit.streak_pyramid.requirement_card_badge')}
-            color={habit!.color}
           />
         ) : (
           <ChartPyramid

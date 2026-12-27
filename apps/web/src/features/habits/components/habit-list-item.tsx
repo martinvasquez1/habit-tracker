@@ -29,7 +29,7 @@ export default function HabitListItem({ data }: HabitListItemProps) {
         <div className="flex justify-center items-center w-3">
           <div className={bulletStyles({ color })}></div>
         </div>
-        <Link to={`/habits/${data.id}`} className="font-semibold hover:underline">
+        <Link to={`/habits/${data.id}`} className="hover:underline">
           {data.name}
         </Link>
       </div>

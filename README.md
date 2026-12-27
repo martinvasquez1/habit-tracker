@@ -25,3 +25,7 @@ A private, open-source, self-hosted habit tracker focused on simplicity, consist
 - Clean and focused interface designed for everyday use.
 - Responsive design with light and dark theme support.
 - Multi-language support with English and Spanish translations.
+
+## Credits
+
+The profile’s default cover image is by <a href="https://unsplash.com/@salijareer">MD_JERRY</a> on Unsplash.

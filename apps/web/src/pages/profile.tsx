@@ -10,6 +10,8 @@ import { Spinner } from '@/components/ui/spinner';
 import Error from '@/components/error';
 import { UpdateProfile } from '@/features/users/components/update-profile';
 
+import defaultCover from '@/assets/default_cover.jpg';
+
 function ProfilePicture({ url, username }: { url: string | null; username: string }) {
   const firstLetter = username.charAt(0).toUpperCase();
 
@@ -28,7 +30,7 @@ function ProfilePicture({ url, username }: { url: string | null; username: strin
 function CoverPhoto({ url }: { url?: string | null }) {
   const [failed, setFailed] = useState(false);
 
-  if (!url || failed) return <div className="h-32 bg-blue-mesh" />;
+  if (!url || failed) url = defaultCover;
 
   return <img src={url} className="h-32 w-full object-cover" onError={() => setFailed(true)} />;
 }

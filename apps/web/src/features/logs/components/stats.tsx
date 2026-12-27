@@ -51,7 +51,7 @@ export default function StatsCards({ data, color }: StatsCardsProps) {
                 <IconWrapper icon={c.icon} size="xs" />
               </div>
             </div>
-            <div className="font-semibold text-xl">{c.value}</div>
+            <div className="text-xl">{c.value}</div>
           </Card>
         );
       })}

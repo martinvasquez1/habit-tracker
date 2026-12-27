@@ -7,6 +7,7 @@ import { LuHistory } from 'react-icons/lu';
 import { useTranslation } from 'react-i18next';
 import { HabitColorEnum } from '@repo/open-api';
 import { colorsIconWrapper } from '@/styles/main';
+import { Card } from '@/components/ui/card';
 
 interface StatsCardsProps {
   data: Stats;
@@ -43,7 +44,7 @@ export default function StatsCards({ data, color }: StatsCardsProps) {
     <div className="flex flex-col md:flex-row gap-4 mb-4 md:mb-6">
       {cards.map((c) => {
         return (
-          <div key={c.name} className="flex-1 border border-border rounded-md p-4 bg-card">
+          <Card key={c.name} className="flex-1 p-4 gap-0">
             <div className="flex justify-between items-baseline gap-4">
               <div className="font-semibold text-lg pb-2">{c.name}</div>
               <div className={`${iconWrapperStyles} p-2 rounded-lg`}>
@@ -51,7 +52,7 @@ export default function StatsCards({ data, color }: StatsCardsProps) {
               </div>
             </div>
             <div className="font-semibold text-xl">{c.value}</div>
-          </div>
+          </Card>
         );
       })}
     </div>

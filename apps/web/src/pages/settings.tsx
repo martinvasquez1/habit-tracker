@@ -14,6 +14,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/co
 
 import DeleteUser from '@/features/users/components/delete-user';
 import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 
 export default function Settings() {
   const { t, i18n } = useTranslation();
@@ -84,7 +85,7 @@ export default function Settings() {
 
       {items.map((item) => {
         return (
-          <Container key={item.sectionTitle} className="mb-4">
+          <Card key={item.sectionTitle} className="mb-4 p-4 gap-0">
             <h2 className="font-bold text-xl mb-2">{item.sectionTitle}</h2>
             {item.items.map((item) => {
               return (
@@ -97,7 +98,7 @@ export default function Settings() {
                 </Item>
               );
             })}
-          </Container>
+          </Card>
         );
       })}
     </div>

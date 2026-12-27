@@ -33,7 +33,7 @@ export function NavMain({
 
   return (
     <SidebarGroup>
-      <SidebarMenu className="space-y-1">
+      <SidebarMenu>
         {items.map((item, index) => (
           <SidebarMenuItem key={index}>
             {item.isDisabled ? (

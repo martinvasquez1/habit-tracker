@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -7,8 +7,19 @@ import { Button } from '@/components/ui/button';
 export default function Pomodoro() {
   const { t } = useTranslation();
 
-  const [time] = useState(100);
+  const [time, setTime] = useState(100);
   const [isRunning, setIsRunning] = useState(false);
+
+  useEffect(() => {
+    if (!isRunning) return;
+
+    const interval = setInterval(() => {
+      setTime((prev) => (prev -= 1));
+      console.log(time);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [isRunning]);
 
   return (
     <div>

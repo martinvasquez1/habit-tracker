@@ -69,7 +69,7 @@ export function ChartPyramid({ title, description, values, config }: ChartPyrami
   const total = values.reduce((sum, v) => sum + v, 0);
 
   const data = values.map((v, index) => ({
-    age: `Group ${index + 1}`,
+    age: `Longest streak #${index + 1}`,
     realValue: v,
     left: -(v / total) * 100,
     right: (v / total) * 100,
@@ -121,9 +121,7 @@ export function ChartPyramid({ title, description, values, config }: ChartPyrami
 
             <ChartTooltip
               cursor={false}
-              content={
-                <ChartTooltipContent hideLabel formatter={memoizedTooltipFormatter as any} />
-              }
+              content={<ChartTooltipContent formatter={memoizedTooltipFormatter as any} />}
             />
           </BarChart>
         </ChartContainer>

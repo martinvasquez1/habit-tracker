@@ -43,7 +43,7 @@ export function ChartBar({ title, description, data, dataKey, xKey, config }: Ch
               tick={{ fill: 'var(--muted-foreground)' }}
             />
 
-            <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
+            <ChartTooltip cursor={false} content={<ChartTooltipContent hideIndicator />} />
 
             <Bar dataKey={dataKey} fill={`var(--color-desktop)`} radius={8} />
           </BarChart>

@@ -38,7 +38,7 @@ export default function Habit() {
   const lastDayYearStr = formatYYYYMMDD(lastDayYear);
 
   const {
-    data: logs,
+    data: Logs,
     isLoading: isLoadingLogs,
     isError: isErrorLogs,
   } = useLogs(Number(habitId!), firstDayYearStr, lastDayYearStr);
@@ -55,9 +55,9 @@ export default function Habit() {
   if (isLoading || isLoadingLogs || isLoadingStats) return <Spinner />;
   if (isError || isErrorLogs || isErrorStats) return <Error />;
 
-  const chartData = stats!.logsPerMonth.map((logs, index) => ({
+  const chartData = stats!.logsPerMonth.map((Logs, index) => ({
     month: months[index],
-    logs,
+    Logs,
   }));
 
   const chartConfig = {
@@ -79,7 +79,7 @@ export default function Habit() {
       <StatsCards data={stats!} color={habit!.color} />
       <YearlyCalendar
         habit={habit!}
-        logs={logs!}
+        logs={Logs!}
         year={year}
         setYearShift={setYearShift}
         firstDay={firstDayYear}
@@ -89,7 +89,7 @@ export default function Habit() {
         <ChartBar
           title={t('habit.monthly_logs.title')}
           data={chartData}
-          dataKey="logs"
+          dataKey="Logs"
           xKey="month"
           config={chartConfig}
         />

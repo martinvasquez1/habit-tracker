@@ -17,6 +17,7 @@ import Habits from './pages/habits.js';
 import Habit from './pages/habit.tsx';
 import Profile from './pages/profile.tsx';
 import Settings from './pages/settings.tsx';
+import Pomodoro from './pages/pomodoro.tsx';
 
 const queryClient = new QueryClient();
 
@@ -39,6 +40,7 @@ export default function Router() {
                 <Route path="habits" element={<Habits />} />
                 <Route path="habits/:habitId" element={<Habit />} />
                 <Route path="profile/" element={<Profile />} />
+                <Route path="pomodoro/" element={<Pomodoro />} />
                 <Route path="settings/" element={<Settings />} />
                 <Route path="*" element={<NotFound />} />
               </Route>

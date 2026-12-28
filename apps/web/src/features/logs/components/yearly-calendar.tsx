@@ -58,7 +58,7 @@ export default function YearlyCalendar({
       </div>
       <div className="justify-between mb-2 hidden sm:flex">
         {months.map((m) => (
-          <div key={m} className="text-sm mb-1">
+          <div key={m} className="text-sm mb-1 text-muted-foreground">
             {m}
           </div>
         ))}

@@ -40,6 +40,7 @@ export function ChartBar({ title, description, data, dataKey, xKey, config }: Ch
               tickFormatter={(value: string) =>
                 typeof value === 'string' ? value.slice(0, 3) : value
               }
+              tick={{ fill: 'var(--muted-foreground)' }}
             />
 
             <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />

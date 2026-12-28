@@ -134,7 +134,7 @@ export function WeeklyCalendar({ monday, sunday, today }: WeeklyCalendarProps) {
                     <IconWrapper
                       size="sm"
                       icon={<TbFlameFilled />}
-                      className={habit.streak > 0 ? 'text-orange-500' : 'text-gray-300'}
+                      className={habit.streak > 0 ? 'text-orange-500' : 'text-secondary'}
                     />
                     <span>{habit.streak}</span>
                   </div>

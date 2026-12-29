@@ -76,6 +76,20 @@ export default function Pomodoro() {
   const percentage = (timeLeft / modesTimeInSeconds[mode]) * 100;
   const formattedTime = formatSecondsToHHMMSS(timeLeft);
 
+  const pomodoroColor =
+    mode === 'pomodoro'
+      ? 'var(--pomodoro-main)'
+      : mode === 'shortBreak'
+        ? 'var(--pomodoro-short-break)'
+        : 'var(--pomodoro-long-break)';
+
+  const pomodoroTextColor =
+    mode === 'pomodoro'
+      ? 'text-pomodoro-main'
+      : mode === 'shortBreak'
+        ? 'text-pomodoro-short-break'
+        : 'text-pomodoro-long-break';
+
   return (
     <div>
       <h1 className="font-bold text-2xl mb-6">{t('pomodoro.title')}</h1>
@@ -86,20 +100,20 @@ export default function Pomodoro() {
           strokeWidth={4}
           styles={buildStyles({
             textColor: 'var(--foreground)',
-            pathColor: 'var(--primary)',
+            pathColor: pomodoroColor,
             trailColor: 'var(--muted)',
             textSize: '0.7rem',
           })}
         />
       </div>
-      <div className="text-center text-xl mt-7 text-primary font-bold">
+      <div className={`${pomodoroTextColor} text-center text-xl mt-7 font-bold`}>
         {mode === 'pomodoro' ? 'FOCUS' : mode === 'shortBreak' ? 'SHORT BREAK' : 'LONG BREAK'}
       </div>
       <div className="flex items-center justify-center pt-10">
         <div className="flex justify-between items-center w-1/3">
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             className="rounded-full h-20 aspect-square"
             onClick={() => setTimeLeft(modesTimeInSeconds[mode])}
           >
@@ -108,7 +122,7 @@ export default function Pomodoro() {
 
           <Button
             type="button"
-            variant="default"
+            variant="outline"
             className="aspect-square h-20 rounded-full"
             onClick={() => setIsRunning((prev) => !prev)}
           >
@@ -117,7 +131,7 @@ export default function Pomodoro() {
 
           <Button
             type="button"
-            variant="outline"
+            variant="ghost"
             className="rounded-full h-20 aspect-square"
             onClick={() => setTimeLeft(1)}
           >

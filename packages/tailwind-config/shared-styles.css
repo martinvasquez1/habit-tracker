@@ -51,6 +51,10 @@
   --sidebar-ring: oklch(0.6232 0.1879 259.8);
   --sidebar: oklch(1 0 0);
 
+  --pomodoro-main: var(--primary);
+  --pomodoro-short-break: oklch(67.4% 0.18945 144.985);
+  --pomodoro-long-break: oklch(57.962% 0.22712 322.658);
+
   --habit-red: oklch(0.6542 0.2321 28.66);
   --habit-orange: oklch(0.7652 0.1752 62.57);
   --habit-yellow: oklch(0.8652 0.1768 90.38);
@@ -111,6 +115,10 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   --sidebar: oklch(0.205 0 0);
+
+  --pomodoro-main: var(--primary);
+  --pomodoro-short-break: oklch(0.7128 0.2097 144.64);
+  --pomodoro-long-break: oklch(0.6156 0.26 322.98);
 
   --habit-red: oklch(0.662 0.2246 25.12);
   --habit-orange: oklch(0.7619 0.167 57.05);
@@ -223,6 +231,10 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-pomodoro-main: var(--pomodoro-main);
+  --color-pomodoro-short-break: var(--pomodoro-short-break);
+  --color-pomodoro-long-break: var(--pomodoro-long-break);
 
   --color-habit-red: var(--habit-red);
   --color-habit-orange: var(--habit-orange);

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { buildStyles, CircularProgressbar } from 'react-circular-progressbar';
 
-import { Pause, Play } from 'lucide-react';
+import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
@@ -92,15 +92,23 @@ export default function Pomodoro() {
           })}
         />
       </div>
-      <div className="flex items-center justify-center">
-        <div className="flex justify-between w-1/3">
+      <div className="flex items-center justify-center pt-10">
+        <div className="flex justify-between items-center w-1/3">
+          <Button type="button" variant="outline" className="rounded-full h-20 aspect-square">
+            <RotateCcw />
+          </Button>
+
           <Button
             type="button"
             variant="default"
-            className="aspect-square h-20"
+            className="aspect-square h-20 rounded-full"
             onClick={() => setIsRunning((prev) => !prev)}
           >
             {isRunning ? <Pause /> : <Play />}
+          </Button>
+
+          <Button type="button" variant="outline" className="rounded-full h-20 aspect-square">
+            <SkipForward />
           </Button>
         </div>
       </div>

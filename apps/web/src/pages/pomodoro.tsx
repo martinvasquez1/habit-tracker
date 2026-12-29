@@ -97,7 +97,12 @@ export default function Pomodoro() {
       </div>
       <div className="flex items-center justify-center pt-10">
         <div className="flex justify-between items-center w-1/3">
-          <Button type="button" variant="outline" className="rounded-full h-20 aspect-square">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-full h-20 aspect-square"
+            onClick={() => setTimeLeft(modesTimeInSeconds[mode])}
+          >
             <RotateCcw />
           </Button>
 

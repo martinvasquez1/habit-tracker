@@ -1,16 +1,34 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 
+import { buildStyles, CircularProgressbar } from 'react-circular-progressbar';
+
 import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
+const modesTimeInSeconds = {
+  pomodoro: 25 * 60,
+  shortBreak: 5 * 60,
+  longBreak: 15 * 60,
+};
+
+function formatSecondsToHHMMSS(seconds: number): string {
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor((seconds % 3600) / 60);
+  const finalSeconds = seconds % 60;
+
+  const pad = (num: number): string => String(num).padStart(2, '0');
+
+  return `${pad(hours)}:${pad(minutes)}:${pad(finalSeconds)}`;
+}
+
 export default function Pomodoro() {
   const { t } = useTranslation();
 
   const [mode, setMode] = useState<Mode>('pomodoro');
-  const [timeLeft, setTimeLeft] = useState(25);
+  const [timeLeft, setTimeLeft] = useState(modesTimeInSeconds[mode]);
   const [isRunning, setIsRunning] = useState(false);
   const [completedPomodoros, setCompletedPomodoros] = useState(0);
 
@@ -25,17 +43,17 @@ export default function Pomodoro() {
       if (isModeABreak) {
         setCompletedPomodoros((prev) => prev + 1);
         setMode('pomodoro');
-        setTimeLeft(25);
+        setTimeLeft(modesTimeInSeconds['pomodoro']);
       } else {
         const isNotFirstPomodoro = completedPomodoros !== 0;
         const isMultipleOfLongBreakInterval = completedPomodoros % longBreakInterval === 0;
         const isTimeForLongBreak = isMultipleOfLongBreakInterval && isNotFirstPomodoro;
         if (isTimeForLongBreak) {
           setMode('longBreak');
-          setTimeLeft(15);
+          setTimeLeft(modesTimeInSeconds['longBreak']);
         } else {
           setMode('shortBreak');
-          setTimeLeft(5);
+          setTimeLeft(modesTimeInSeconds['shortBreak']);
         }
       }
 
@@ -49,14 +67,24 @@ export default function Pomodoro() {
     return () => clearInterval(interval);
   }, [isRunning, timeLeft, mode, completedPomodoros]);
 
+  const percentage = (timeLeft / modesTimeInSeconds[mode]) * 100;
+  const formattedTime = formatSecondsToHHMMSS(timeLeft);
+
   return (
     <div>
       <h1 className="font-bold text-2xl mb-6">{t('pomodoro.title')}</h1>
       <div className="px-44">
-        <div className="relative w-full aspect-square bg-pink-400 rounded-full flex items-center justify-center">
-          <div className="w-[94%] aspect-square bg-background rounded-full"></div>
-          <p className="absolute text-7xl">{timeLeft}</p>
-        </div>
+        <CircularProgressbar
+          value={percentage}
+          text={formattedTime}
+          strokeWidth={4}
+          styles={buildStyles({
+            textColor: 'var(--foreground)',
+            pathColor: 'var(--primary)',
+            trailColor: 'var(--muted)',
+            textSize: '0.7rem',
+          })}
+        />
       </div>
       <div className="flex items-center justify-center">
         <div className="flex justify-between w-1/3">

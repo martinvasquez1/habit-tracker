@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@repo/tailwind-config';
 @import 'shadcn/tailwind.css';
+@import 'circular-progress-bar';
 
 @custom-variant dark (&:is(.dark *));
 

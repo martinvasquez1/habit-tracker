@@ -93,7 +93,7 @@ export default function Pomodoro() {
   return (
     <div>
       <h1 className="font-bold text-2xl mb-6">{t('pomodoro.title')}</h1>
-      <div className="px-44">
+      <div className="px-6 sm:px-14 md:px-16 lg:px-42">
         <CircularProgressbar
           value={percentage}
           text={formattedTime}
@@ -110,7 +110,7 @@ export default function Pomodoro() {
         {mode === 'pomodoro' ? 'FOCUS' : mode === 'shortBreak' ? 'SHORT BREAK' : 'LONG BREAK'}
       </div>
       <div className="flex items-center justify-center pt-10">
-        <div className="flex justify-between items-center w-1/3">
+        <div className="flex justify-between items-center gap-4">
           <Button
             type="button"
             variant="ghost"
@@ -140,7 +140,7 @@ export default function Pomodoro() {
         </div>
       </div>
       <div className="text-center mt-7">
-        <div className="text-sm">Pomodoros completed: #{completedPomodoros}</div>
+        <div className="text-sm">Pomodoros completed: {completedPomodoros}</div>
       </div>
     </div>
   );

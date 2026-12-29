@@ -115,7 +115,12 @@ export default function Pomodoro() {
             {isRunning ? <Pause /> : <Play />}
           </Button>
 
-          <Button type="button" variant="outline" className="rounded-full h-20 aspect-square">
+          <Button
+            type="button"
+            variant="outline"
+            className="rounded-full h-20 aspect-square"
+            onClick={() => setTimeLeft(1)}
+          >
             <SkipForward />
           </Button>
         </div>

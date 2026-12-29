@@ -43,6 +43,7 @@
     "habits": "Habits",
     "groups": "Groups",
     "insights": "Insights",
+    "pomodoro": "Pomodoro",
     "settings": "Settings",
     "premium_plan": "Premium Plan",
     "profile": "Profile",
@@ -113,6 +114,9 @@
       "requirement_card_description": "Reach 5 streaks to unlock your streak pyramid.",
       "requirement_card_badge": "Locked"
     }
+  },
+  "pomodoro": {
+    "title": "Pomodoro"
   },
   "logs": {
     "update": {

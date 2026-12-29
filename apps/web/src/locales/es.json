@@ -43,6 +43,7 @@
     "habits": "Hábitos",
     "groups": "Grupos",
     "insights": "Estadísticas",
+    "pomodoro": "Pomodoro",
     "settings": "Ajustes",
     "premium_plan": "Plan Premium",
     "profile": "Perfil",
@@ -113,6 +114,9 @@
       "requirement_card_description": "Alcanza 5 rachas para desbloquear tu pirámide de rachas.",
       "requirement_card_badge": "Bloqueado"
     }
+  },
+  "pomodoro": {
+    "title": "Pomodoro"
   },
   "logs": {
     "update": {

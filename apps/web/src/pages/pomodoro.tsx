@@ -20,20 +20,16 @@ export default function Pomodoro() {
   useEffect(() => {
     if (!isRunning) return;
 
-    const interval = setInterval(() => {
-      setTimeLeft((prev) => (prev -= 1));
-    }, oneSecondInMilliseconds);
-
     if (timeLeft <= 0) {
-      if (mode === 'shortBreak' || mode === 'longBreak') {
-        setCompletedPomodoros((prev) => (prev += 1));
-
+      const isModeABreak = mode === 'shortBreak' || mode === 'longBreak';
+      if (isModeABreak) {
+        setCompletedPomodoros((prev) => prev + 1);
         setMode('pomodoro');
         setTimeLeft(25);
       } else {
         const isNotFirstPomodoro = completedPomodoros !== 0;
-        const isTimeForLongBreak =
-          completedPomodoros % longBreakInterval == 0 && isNotFirstPomodoro;
+        const isMultipleOfLongBreakInterval = completedPomodoros % longBreakInterval === 0;
+        const isTimeForLongBreak = isMultipleOfLongBreakInterval && isNotFirstPomodoro;
         if (isTimeForLongBreak) {
           setMode('longBreak');
           setTimeLeft(15);
@@ -42,7 +38,13 @@ export default function Pomodoro() {
           setTimeLeft(5);
         }
       }
+
+      return;
     }
+
+    const interval = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, oneSecondInMilliseconds);
 
     return () => clearInterval(interval);
   }, [isRunning, timeLeft, mode, completedPomodoros]);

@@ -4,22 +4,48 @@ import { useEffect, useState } from 'react';
 import { Pause, Play } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+type Mode = 'pomodoro' | 'shortBreak' | 'longBreak';
+
 export default function Pomodoro() {
   const { t } = useTranslation();
 
-  const [time, setTime] = useState(100);
+  const [mode, setMode] = useState<Mode>('pomodoro');
+  const [timeLeft, setTimeLeft] = useState(25);
   const [isRunning, setIsRunning] = useState(false);
+  const [completedPomodoros, setCompletedPomodoros] = useState(0);
+
+  const longBreakInterval = 3;
+  const oneSecondInMilliseconds = 1000;
 
   useEffect(() => {
     if (!isRunning) return;
 
     const interval = setInterval(() => {
-      setTime((prev) => (prev -= 1));
-      console.log(time);
-    }, 1000);
+      setTimeLeft((prev) => (prev -= 1));
+    }, oneSecondInMilliseconds);
+
+    if (timeLeft <= 0) {
+      if (mode === 'shortBreak' || mode === 'longBreak') {
+        setCompletedPomodoros((prev) => (prev += 1));
+
+        setMode('pomodoro');
+        setTimeLeft(25);
+      } else {
+        const isNotFirstPomodoro = completedPomodoros !== 0;
+        const isTimeForLongBreak =
+          completedPomodoros % longBreakInterval == 0 && isNotFirstPomodoro;
+        if (isTimeForLongBreak) {
+          setMode('longBreak');
+          setTimeLeft(15);
+        } else {
+          setMode('shortBreak');
+          setTimeLeft(5);
+        }
+      }
+    }
 
     return () => clearInterval(interval);
-  }, [isRunning]);
+  }, [isRunning, timeLeft, mode, completedPomodoros]);
 
   return (
     <div>
@@ -27,27 +53,23 @@ export default function Pomodoro() {
       <div className="px-44">
         <div className="relative w-full aspect-square bg-pink-400 rounded-full flex items-center justify-center">
           <div className="w-[94%] aspect-square bg-background rounded-full"></div>
-          <p className="absolute text-7xl">{time}</p>
+          <p className="absolute text-7xl">{timeLeft}</p>
         </div>
       </div>
       <div className="flex items-center justify-center">
         <div className="flex justify-between w-1/3">
-          <Button type="button" variant="default" className="aspect-square h-20">
-            {isRunning ? <Play /> : <Pause />}
-          </Button>
           <Button
             type="button"
             variant="default"
             className="aspect-square h-20"
             onClick={() => setIsRunning((prev) => !prev)}
           >
-            <Play />
-          </Button>
-          <Button type="button" variant="default" className="aspect-square h-20">
-            <Play />
+            {isRunning ? <Pause /> : <Play />}
           </Button>
         </div>
       </div>
+      {mode}
+      <div>{completedPomodoros}</div>
     </div>
   );
 }

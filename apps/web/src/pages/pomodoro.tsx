@@ -21,7 +21,13 @@ function formatSecondsToHHMMSS(seconds: number): string {
 
   const pad = (num: number): string => String(num).padStart(2, '0');
 
-  return `${pad(hours)}:${pad(minutes)}:${pad(finalSeconds)}`;
+  let hoursPart = '';
+
+  if (hours > 0) {
+    hoursPart = pad(hours) + ':';
+  }
+
+  return `${hoursPart}${pad(minutes)}:${pad(finalSeconds)}`;
 }
 
 export default function Pomodoro() {

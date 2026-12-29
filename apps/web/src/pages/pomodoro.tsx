@@ -92,6 +92,9 @@ export default function Pomodoro() {
           })}
         />
       </div>
+      <div className="text-center text-xl mt-7 text-primary font-bold">
+        {mode === 'pomodoro' ? 'FOCUS' : mode === 'shortBreak' ? 'SHORT BREAK' : 'LONG BREAK'}
+      </div>
       <div className="flex items-center justify-center pt-10">
         <div className="flex justify-between items-center w-1/3">
           <Button type="button" variant="outline" className="rounded-full h-20 aspect-square">

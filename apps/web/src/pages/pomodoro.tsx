@@ -115,8 +115,9 @@ export default function Pomodoro() {
           </Button>
         </div>
       </div>
-      {mode}
-      <div>{completedPomodoros}</div>
+      <div className="text-center mt-7">
+        <div className="text-sm">Pomodoros completed: #{completedPomodoros}</div>
+      </div>
     </div>
   );
 }

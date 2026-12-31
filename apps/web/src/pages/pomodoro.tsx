@@ -76,19 +76,19 @@ export default function Pomodoro() {
   const percentage = (timeLeft / modesTimeInSeconds[mode]) * 100;
   const formattedTime = formatSecondsToHHMMSS(timeLeft);
 
-  const pomodoroColor =
-    mode === 'pomodoro'
-      ? 'var(--pomodoro-main)'
-      : mode === 'shortBreak'
-        ? 'var(--pomodoro-short-break)'
-        : 'var(--pomodoro-long-break)';
+  let pomodoroColor;
+  let pomodoroTextColor;
 
-  const pomodoroTextColor =
-    mode === 'pomodoro'
-      ? 'text-pomodoro-main'
-      : mode === 'shortBreak'
-        ? 'text-pomodoro-short-break'
-        : 'text-pomodoro-long-break';
+  if (mode === 'pomodoro') {
+    pomodoroColor = 'var(--pomodoro-main)';
+    pomodoroTextColor = 'text-pomodoro-main';
+  } else if (mode === 'shortBreak') {
+    pomodoroColor = 'var(--pomodoro-short-break)';
+    pomodoroTextColor = 'text-pomodoro-short-break';
+  } else {
+    pomodoroColor = 'var(--pomodoro-long-break)';
+    pomodoroTextColor = 'text-pomodoro-long-break';
+  }
 
   const flickerFreePathTransition = percentage >= 99 ? 'none' : 'stroke-dashoffset 0.5s ease 0s';
 

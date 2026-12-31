@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 
+import { formatSecondsToHHMMSS } from '@/utils/format-seconds-hh-mm-ss';
 import { buildStyles, CircularProgressbar } from 'react-circular-progressbar';
 
 import { Pause, Play, RotateCcw, SkipForward } from 'lucide-react';
@@ -13,22 +14,6 @@ const modesTimeInSeconds = {
   shortBreak: 5 * 60,
   longBreak: 15 * 60,
 };
-
-function formatSecondsToHHMMSS(seconds: number): string {
-  const hours = Math.floor(seconds / 3600);
-  const minutes = Math.floor((seconds % 3600) / 60);
-  const finalSeconds = seconds % 60;
-
-  const pad = (num: number): string => String(num).padStart(2, '0');
-
-  let hoursPart = '';
-
-  if (hours > 0) {
-    hoursPart = pad(hours) + ':';
-  }
-
-  return `${hoursPart}${pad(minutes)}:${pad(finalSeconds)}`;
-}
 
 export default function Pomodoro() {
   const { t } = useTranslation();

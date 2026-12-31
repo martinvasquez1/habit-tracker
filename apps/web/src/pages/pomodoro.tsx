@@ -90,6 +90,8 @@ export default function Pomodoro() {
         ? 'text-pomodoro-short-break'
         : 'text-pomodoro-long-break';
 
+  const flickerFreePathTransition = percentage >= 99 ? 'none' : 'stroke-dashoffset 0.5s ease 0s';
+
   return (
     <div>
       <h1 className="font-bold text-2xl mb-6">{t('pomodoro.title')}</h1>
@@ -103,6 +105,7 @@ export default function Pomodoro() {
             pathColor: pomodoroColor,
             trailColor: 'var(--muted)',
             textSize: '0.7rem',
+            pathTransition: flickerFreePathTransition,
           })}
         />
       </div>
@@ -133,7 +136,7 @@ export default function Pomodoro() {
             type="button"
             variant="ghost"
             className="rounded-full h-20 aspect-square"
-            onClick={() => setTimeLeft(1)}
+            onClick={() => setTimeLeft(0)}
           >
             <SkipForward />
           </Button>
